@@ -1,19 +1,33 @@
 import React from 'react'
 import { NavLink } from 'react-router'
+import '../Nav.css';
 
 const Navbar = () => {
   return (
     <div>
       <nav>
-        <NavLink to="/">
-            <li>Home</li>
-        </NavLink>
-        <NavLink to="/about">
-            <li>About</li>
-        </NavLink>
-        <NavLink to="/login">
-            <li>Login</li>
-        </NavLink>
+        <ul>
+          <li>
+            <NavLink to="/"
+              className={({ isActive }) => {
+               return isActive ? 'active' : '';
+               
+              }}
+              end>
+              Home
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/about">
+              About
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/login">
+              Login
+            </NavLink>
+          </li>
+        </ul>
       </nav>
     </div>
   )

@@ -1,0 +1,44 @@
+nav ul {
+    display: flex;
+    gap: 20px;
+    text-decoration: none;
+}
+
+nav ul li {
+    list-style: none;
+}
+
+nav a {
+    position: relative;
+    text-decoration: none;
+    color: #333;
+    padding-bottom: 4px;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #2563eb;
+    transform: scaleX(0);
+    transform-origin: left;
+    /* Expands outward from the middle (use 'left' for left-to-right) */
+    transition: transform 0.3s ease
+}
+
+nav a.active {
+    color: #2563eb;
+
+}
+nav a.pending{
+color: #999;
+  opacity: 0.6;
+  cursor: wait;
+}
+
+nav a.active::after {
+    transform: scaleX(1);
+}
