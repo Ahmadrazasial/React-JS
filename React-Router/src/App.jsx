@@ -1,10 +1,11 @@
 
-import { Outlet ,createBrowserRouter,RouterProvider } from 'react-router'
+import { Outlet ,createBrowserRouter,RouterProvider, Link } from 'react-router'
 import Navbar from './components/Navbar'
 import './App.css'
 import Home from './Home'
 import Login from './components/Login'
 import About from './components/About'
+import Cards from './components/Cards'
 
 // let router = createBrowserRouter([
 //   {
@@ -28,6 +29,7 @@ function App() {
      
     <main>
       <Outlet/>
+      {/* <Link to={`/users/${id}`} >Cards</Link> */}
     </main>
     {/* <RouterProvider router={router} /> */}
     </>
