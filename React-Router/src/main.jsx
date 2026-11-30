@@ -8,6 +8,7 @@ import Login from './components/Login';
 import Home from './Home.jsx'
 import User from './components/User.jsx';
 import Cards ,{ userLoader }  from './components/Cards.jsx';
+import QuizTimeout, { quizAction } from './components/Timesout.jsx';
 const router = createBrowserRouter([
   {
     path: "/",
@@ -33,6 +34,11 @@ const router = createBrowserRouter([
         path: "/users/:userid",
         element: <Cards />,
         loader: userLoader
+      },
+      {
+        path: "/quiz-end",
+        element: <QuizTimeout />,
+        action: quizAction
       }
     ]
   }
