@@ -12,7 +12,7 @@ const Update = () => {
     </div>
   )
 }
-function Form({children}) {
+function Form({ }) {
     return(
         <Panel title="Welcome">
             <LoginButton/>

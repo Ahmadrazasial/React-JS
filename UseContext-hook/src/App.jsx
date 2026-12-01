@@ -7,6 +7,8 @@ import { UserContext } from "./UserContext";
 import Update from './Update-object';
 import './App.css'
 import Inputsthemes from './components/Inputs&themes';
+import Navbar from './components/Navbar';
+import {counterContext} from './context/CounterContext';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -19,8 +21,13 @@ function App() {
     <UserContext.Provider value={user}>
       <Dashboard />
     </UserContext.Provider>
+   
   <Update/>
   <Inputsthemes/>
+  <counterContext.Provider value={{count,setCount}}>
+    <Navbar />
+  </counterContext.Provider>
+
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
