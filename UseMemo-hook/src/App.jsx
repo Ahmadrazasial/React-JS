@@ -1,45 +1,36 @@
-import { useState, useMemo,useRef } from 'react'
+import { useState, useMemo,useRef  ,createContext} from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import { createTodos } from './components/utils.js'
 import Todolist from './components/Todolist.jsx'
+import MagicalNumbers from './components/MagicalNumbers.jsx'
+import { nums } from './components/utils.js'
+export const countContext = createContext(0)
 
-//  function isMagical(n) {
-//   return (n + 1) % 1_000_000 === 0;
-
-//   // return result;
-// }
-// // const ref = useRef(30_000_000)
-// const nums =(length) => new Array(length).fill(0).map((_, i) => {
-//   return {
-//     index: i,
-//     isMagical: isMagical(i)
-//   }
-// })
 
 const todos = createTodos();
 
 function App() {
-//  const ref = useRef(30_000_000)
+ const ref = useRef(30_000_000)
   const [count, setCount] = useState(0)
   const [tab, setTab] = useState('all')
+   const [numbers, setNumbers] = useState(() => nums(ref.current));
+   const handleClick = () => {
+    const nextCount = count + 1;
+    setCount(nextCount);
 
-  // const [numbers, setNumbers] = useState(()=> nums(ref.current))
-
-  // const magicalNumbers = useMemo(() =>
-  //   numbers.filter(num => num.isMagical === true)
-  //   , [numbers])
-  // console.log('Magical number:', magicalNumbers);
+    // Recalculate numbers on every 10th click, stopping at 5M
+    if (nextCount % 10 === 0) {
+      ref.current = Math.max(5_000_000, ref.current - 5_000_000);
+      setNumbers(nums(ref.current));
+    }
+  };
 
   return (
     <>
-      {/* <ul>
-        {magicalNumbers && magicalNumbers.map((num) => {
-          return <li key={num.index}>{num.index}</li>
-        })}
-      </ul> */}
+      
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
@@ -55,18 +46,20 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={() => {
-          
-           const nextCount = count + 1;
-            setCount(nextCount);
-            nextCount % 10 === 0 && setNumbers(nums(ref.current -= 5_000_000));
-            
-           } }
+          onClick={handleClick}
         >
           Count is {count}
+         
 
         </button>
-        //skipping rendering of Todolist component when count is changed by using useMemo hook in Todolist component
+         //Skipping re rendering 
+         <countContext.Provider value={numbers}>
+         <MagicalNumbers />
+         </countContext.Provider>  
+         
+         
+        <hr/>
+        //skipping expensive calculation on every render by using useMemo to memoize the filtered todos based on the current tab and todos list. This improves performance by avoiding unnecessary recalculations when the dependencies haven't changed.
         <button onClick={() => setTab('all')}>All</button>
         <button onClick={() => setTab('active')}>Active</button>
         <button onClick={() => setTab('completed')}>Completed</button>

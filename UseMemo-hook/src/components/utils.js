@@ -21,3 +21,15 @@ export function filterTodos(todos,tab) {
         }
 })
 }
+
+ function isMagical(n) {
+  return (n + 1) % 1_000_000 === 0;
+
+} 
+export const nums =(length) => new Array(length).fill(0).map((_, i) => {
+  return {
+    index: i,
+    isMagical: isMagical(i)
+  }
+})
+
