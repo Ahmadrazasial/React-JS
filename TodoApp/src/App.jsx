@@ -11,7 +11,6 @@ function App() {
     localStorage.setItem("todos", JSON.stringify(todos));
   }
 
-
   useEffect(() => {
     const ts = localStorage.getItem("todos");
     console.log(ts);
@@ -70,17 +69,17 @@ function App() {
     <>
       <div className="container">
         <Navbar />
-        <div className="bg-violet-100 w-[90%] mx-auto my-5 px-5 py-3">
-          <div className="addTodo">
+        <div className="bg-violet-100 w-3/5 mx-auto my-5 px-5 py-3 ">
+          <div className="addTodo w-full flex flex-col items-center">
             <h2 className='text-lg font-bold my-2'>Add Todo</h2>
-            <form onSubmit={handleAdd}>
-              <input onChange={handleChange} value={todo} type="text" className='bg-white w-1/3 py-1 px-2 text-violet-800 focus:border-violet-800 focus:outline-none ' />
-              <button type='submit' className='bg-violet-800 hover:bg-violet-900  text-white mx-3 px-3 py-1 rounded-sm cursor-pointer '>Add </button>
+            <form onSubmit={handleAdd} className='flex items-center w-full gap-2'>
+              <input onChange={handleChange} value={todo} type="text" className='bg-white w-full py-2 px-2 text-violet-800 focus:border-violet-800 focus:outline-none ' />
+              <button type='submit' disabled={todo.length < 3} className='bg-violet-800 disabled:bg-violet-600 hover:bg-violet-900  text-white font-bold px-10 py-2 rounded-sm cursor-pointer '>Save</button>
             </form>
           </div>
 
           <div className="todos my-5 w-full">
-            <input type="checkbox" id="completed" checked={showCompleted} onChange={(e) => setShowCompleted(!showCompleted)} />
+            <input type="checkbox" id="completed" checked={showCompleted} onChange={() => setShowCompleted(!showCompleted)} />
             <label htmlFor="completed" className='mx-2'>
               Show Completed
             </label>
@@ -92,7 +91,7 @@ function App() {
                   <input type="checkbox" checked={item.isCompeleted} onChange={(e) => handleCheck(e, item.id)} id={item.id} />
                   <div className={`text ${item.isCompeleted ? 'line-through' : ''}`}>{item.todo}</div>
                 </div>
-                <div className="buttons">
+                <div className="buttons flex h-full">
                   <button onClick={(e) => handleEdit(e, item.id)} className="edit bg-violet-800 hover:bg-violet-900 text-sm text-white mx-3 px-3 py-1 rounded-sm cursor-pointer ">Edit</button>
                   <button onClick={(e) => handleDelete(e, item.id)} className="delete bg-violet-800 hover:bg-violet-900 text-sm text-white mx-3 px-3 py-1 rounded-sm cursor-pointer ">Delete</button>
                 </div>
