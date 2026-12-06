@@ -1,55 +1,70 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import { v4 as uuidv4 } from 'uuid';
-
-
 
 function App() {
   const [todo, setTodo] = useState("")
   const [todos, setTodos] = useState([])
+  const [showCompleted, setShowCompleted] = useState(false)
+
+  const saveToLs = (todos) => {
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }
+
+
+  useEffect(() => {
+    const ts = localStorage.getItem("todos");
+    console.log(ts);
+    setTodos(ts ? JSON.parse(ts) : []);
+  }, [])
+
   const handleChange = (e) => {
     setTodo(e.target.value)
-    console.log(todo)
 
   }
   const handleAdd = (e) => {
     e.preventDefault();
-    setTodos([...todos, { id: uuidv4(), todo, isComplted: false }]);
+    setTodos([...todos, { id: uuidv4(), todo, isCompelted: false }]);
     setTodo("");
-    console.log(todos)
+    saveToLs([...todos, { id: uuidv4(), todo, isCompelted: false }]);
 
   }
 
-  const handleEdit = (e) => {
-    const id = e.target.parentElement.parentElement.firstChild.firstChild.id;
+  const handleEdit = (e, id) => {
+
     todos.map(item => {
       if (item.id === id) {
         setTodo(item.todo);
-        setTodos([...todos,{ id: item.id, todo: item.todo, isCompleted: false}])
-    }})
 
+      }
+    })
+    setTodos(todos.filter(item => item.id !== id));
+    saveToLs(todos.filter(item => item.id !== id));
   }
-  const handleDelete = (e) => {
-    const id = e.target.parentElement.parentElement.firstChild.firstChild.id;
+  const handleDelete = (e, id) => {
     console.log(id);
     const newTodos = todos.filter(item => {
-      return item.id !== id});
+      return item.id !== id
+    });
     setTodos(newTodos);
+    saveToLs(newTodos);
   }
-  const handleCheck = (e) => {
-    const id = e.target.id;
+  const handleCheck = (e, id) => {
+    // const id = e.target.id;
     // console.log(id);
     // const index = todos.findIndex(item => item.id === id);
-    // todos[index].isCompleted = !todos[index].isCompleted;
-    // console.log(todos[index].isCompleted);
+    // todos[index].isCompeleted = !todos[index].isCompeleted;
+    // console.log(todos[index].isCompeleted);
     // setTodos([...todos]);
     todos.map(item => {
       if (item.id === id) {
-        item.isCompleted = !item.isCompleted;
+        item.isCompeleted = !item.isCompeleted;
       }
     })
     setTodos([...todos]);
+    saveToLs([...todos]);
   }
+
 
   return (
     <>
@@ -63,18 +78,23 @@ function App() {
               <button type='submit' className='bg-violet-800 hover:bg-violet-900  text-white mx-3 px-3 py-1 rounded-sm cursor-pointer '>Add </button>
             </form>
           </div>
+
           <div className="todos my-5 w-full">
+            <input type="checkbox" id="completed" checked={showCompleted} onChange={(e) => setShowCompleted(!showCompleted)} />
+            <label htmlFor="completed" className='mx-2'>
+              Show Completed
+            </label>
             <h2 className='h2'>Your Todos</h2>
             {todos.length === 0 ? <div className=' my-1'>No Todos to display</div> : null}
             {todos.map(item => {
-              return <div key={item.id} className="todo flex justify-between w-[40%] my-2">
+              return (showCompleted || !item.isCompeleted) && <div key={item.id} className="todo flex justify-between w-[40%] my-2">
                 <div className="flex gap-5">
-                  <input type="checkbox" onChange={handleCheck} id={item.id} />
-                <div className={`text ${item.isCompleted ? 'line-through' : ''}`}>{item.todo}</div>
+                  <input type="checkbox" checked={item.isCompeleted} onChange={(e) => handleCheck(e, item.id)} id={item.id} />
+                  <div className={`text ${item.isCompeleted ? 'line-through' : ''}`}>{item.todo}</div>
                 </div>
                 <div className="buttons">
-                  <button onClick={handleEdit} className="edit bg-violet-800 hover:bg-violet-900 text-sm text-white mx-3 px-3 py-1 rounded-sm cursor-pointer ">Edit</button>
-                  <button onClick={handleDelete} className="delete bg-violet-800 hover:bg-violet-900 text-sm text-white mx-3 px-3 py-1 rounded-sm cursor-pointer ">Delete</button>
+                  <button onClick={(e) => handleEdit(e, item.id)} className="edit bg-violet-800 hover:bg-violet-900 text-sm text-white mx-3 px-3 py-1 rounded-sm cursor-pointer ">Edit</button>
+                  <button onClick={(e) => handleDelete(e, item.id)} className="delete bg-violet-800 hover:bg-violet-900 text-sm text-white mx-3 px-3 py-1 rounded-sm cursor-pointer ">Delete</button>
                 </div>
 
               </div>
