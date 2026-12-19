@@ -18,17 +18,27 @@ function App() {
     })
   }
   const onSubmit = async (data) => {
-    await delay(4);
-    if(data.username === "harry"){
-      if(data.password !== "As13579?"){
-      setError("username",{message:"Your credientials are incorrect"});
-      return
-      }else{
-        alert("you have logged in")
-      }
-    }
+    // await delay(4);
+    // if(data.username === "harry"){
+    //   if(data.password !== "As13579?"){
+    //   setError("username",{message:"Your credientials are incorrect"});
+    //   return
+    //   }else{
+    //     alert("you have logged in")
+    //   }
+    // }
+    const res = await fetch('http://localhost:3000/signup',{
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    })
+    const data1 = await res.json()
+    console.log(data,data1)
     
-    console.log(data)
+    // console.log(data)
+
 
   }
 
