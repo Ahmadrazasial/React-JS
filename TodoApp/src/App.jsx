@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import { v4 as uuidv4 } from 'uuid';
+import { TiEdit } from "react-icons/ti";
+import { AiFillDelete } from "react-icons/ai";
+
 
 function App() {
   const [todo, setTodo] = useState("")
@@ -67,14 +70,14 @@ function App() {
 
   return (
     <>
-      <div className="container">
-        <Navbar />
-        <div className="bg-violet-100 w-3/5 mx-auto my-5 px-5 py-3 ">
+    <Navbar />
+      <div className="container w-[100%] mx-auto">
+        <div className="bg-violet-100 md:3/4 lg:w-3/5   mx-auto px-3 py-2 md:px-5 md:py-3 ">
           <div className="addTodo w-full flex flex-col items-center">
             <h2 className='text-lg font-bold my-2'>Add Todo</h2>
             <form onSubmit={handleAdd} className='flex items-center w-full gap-2'>
-              <input onChange={handleChange} value={todo} type="text" className='bg-white w-full py-2 px-2 text-violet-800 focus:border-violet-800 focus:outline-none ' />
-              <button type='submit' disabled={todo.length < 3} className='bg-violet-800 disabled:bg-violet-600 hover:bg-violet-900  text-white font-bold px-10 py-2 rounded-sm cursor-pointer '>Save</button>
+              <input onChange={handleChange} value={todo} type="text" className='bg-white w-full py-1 md:py-2  px-2 text-violet-800 focus:border-violet-800 focus:outline-none ' />
+              <button type='submit' disabled={todo.length < 3} className='bg-violet-800 disabled:bg-violet-600 hover:bg-violet-900  text-white font-bold px-3 py-1 md:px-10 md:py-2 rounded-sm cursor-pointer '>Save</button>
             </form>
           </div>
 
@@ -83,17 +86,20 @@ function App() {
             <label htmlFor="completed" className='mx-2'>
               Show Completed
             </label>
+            <hr className='w-[90%] mx-auto my-2 '/>
             <h2 className='h2'>Your Todos</h2>
-            {todos.length === 0 ? <div className=' my-1'>No Todos to display</div> : null}
+            {todos.length === 0 ? <div className='my-1'>No Todos to display</div> : null}
             {todos.map(item => {
-              return (showCompleted || !item.isCompeleted) && <div key={item.id} className="todo flex justify-between w-[40%] my-2">
+              return (showCompleted || !item.isCompeleted) && <div key={item.id} className="todo flex justify-between w-full my-2">
                 <div className="flex gap-5">
                   <input type="checkbox" checked={item.isCompeleted} onChange={(e) => handleCheck(e, item.id)} id={item.id} />
                   <div className={`text ${item.isCompeleted ? 'line-through' : ''}`}>{item.todo}</div>
                 </div>
                 <div className="buttons flex h-full">
-                  <button onClick={(e) => handleEdit(e, item.id)} className="edit bg-violet-800 hover:bg-violet-900 text-sm text-white mx-3 px-3 py-1 rounded-sm cursor-pointer ">Edit</button>
-                  <button onClick={(e) => handleDelete(e, item.id)} className="delete bg-violet-800 hover:bg-violet-900 text-sm text-white mx-3 px-3 py-1 rounded-sm cursor-pointer ">Delete</button>
+                  <button onClick={(e) => handleEdit(e, item.id)} className="edit bg-violet-800 hover:bg-violet-900 text-md text-white mx-3 px-3 py-1 rounded-sm cursor-pointer "><TiEdit />
+                  </button>
+                  <button onClick={(e) => handleDelete(e, item.id)} className="delete bg-violet-800 hover:bg-violet-900 text-md text-white mx-3 px-3 py-1 rounded-sm cursor-pointer "><AiFillDelete />
+                  </button>
                 </div>
 
               </div>
@@ -101,7 +107,8 @@ function App() {
           </div>
         </div>
       </div>
-    </>
+      </>
+    
   )
 }
 
